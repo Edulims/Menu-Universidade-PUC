@@ -1,7 +1,8 @@
 # listas
 menu_principal = ['Estudante', 'Disciplinas', 'Professores', 'Turmas', 'Matriculas', 'Sair']
 segundo_menu = ['Incluir', 'Listar', 'Atualizar', 'Excluir', 'Voltar ao menu principal']
-estudante = []
+lista_estudantes = []
+dados_estudante = {}
 disciplinas = ['Ética', 'Introdução à Filosofia', 'Raciocínio Computacional']
 professores = ['KARINA INÊS PALUDO', 'HUGO ALLAN MATOS', 'WELLINGTON RODRIGO MONTEIRO']
 turmas = ['Inverno']
@@ -25,18 +26,6 @@ while True:
     if escolha == 1:
         print(f'\nVocê escolheu a opção {escolha} - {menu_principal[escolha - 1]}\n')
 
-        # Definir qual lista
-        if escolha == 1:
-            lista_atual = estudante
-        elif escolha == 2:
-            lista_atual = disciplinas
-        elif escolha == 3:
-            lista_atual = professores
-        elif escolha == 4:
-            lista_atual = turmas
-        elif escolha == 5:
-            lista_atual = matriculas
-
         # Segundo Menu
         while True:
             print(f'{"Segundo Menu":-^30}')
@@ -49,31 +38,68 @@ while True:
             print(f'Você escolheu a opção {escolha_2} - {segundo_menu[escolha_2 - 1]}\n')
 
             if escolha_2 == 1:  # Incluir
-                item = input(f'Na categoria {menu_principal[escolha - 1]} o que deseja adicionar: ')
-                lista_atual.append(item)
-                print(f'{item} adicionado com sucesso!\n')
+                for i in range(3):
+                    codigo = int(input('Digite o código de estudante: '))
+                    nome = input('Digite o nome do estudante: ')
+                    cpf = input('Digite o cpf do estudante: ')
+
+                    dados_estudante = {
+                        'cod_estudante': codigo,
+                        'nome_estudante': nome,
+                        'cpf_estudante': cpf,
+                    }
+                    lista_estudantes.append(dados_estudante)
+                    print(f'Estudante {nome} adicionado com sucesso!')
+                    break
+
 
             elif escolha_2 == 2:  # Listar
-                if lista_atual:
-                    print(f'\nItens cadastrados em {menu_principal[escolha_2 - 1]}:')
-                    for i, item in enumerate(lista_atual, 1):
-                        print(i, '-', item, '\n')
+                for estudante in lista_estudantes:
+                    print(estudante)
+
                 else:
-                    print(f'Nenhum item encontrado em {segundo_menu[escolha_2 - 1]}.\n')
+                    print('Nenhum estudante cadastrado!')
 
-            elif 3 <= escolha_2 <= 4:  # Atualizar e Excluir
-                print('EM DESENVOLVIMENTO!\n')
+            elif escolha_2 == 3: # Editar
+                if not lista_estudantes:
+                    print('Nenhum estudante cadastrado!')
+                else:
+                    codigo_editar = int(input('Informe o código de estudante que deseja editar: '))
+                    estudante_encontrado = None
 
-            elif escolha_2 == 5:  # Voltar
-                print('Voltando ao menu principal...')
-                break
+                    for dados_estudante in lista_estudantes: #buscar em cada dicionario dentro da lista
+                        if dados_estudante['cod_estudante'] == codigo_editar: # Se o codigo que informei é igual ao codigo dos dicionários
+                            estudante_encontrado = dados_estudante # atribuir o dicionario encontrado para a variável
+                            break
 
-            else:
-                print('Opção inválida, tente novamente.')
+                    if estudante_encontrado: # True, estudante encontrado é igual ao dicionario atribuído
+                        estudante_encontrado['cod_estudante'] = int(input('Digite o novo código de estudante: ')) # novos valores
+                        estudante_encontrado['nome_estudante'] = input('Digite o novo nome do estudante: ') # novos valores
+                        estudante_encontrado['cpf_estudante'] = input('Digite o cpf do estudante: \n') # novos valores
+                        print(f'Estudante {estudante_encontrado['nome_estudante']} alterado com sucesso!\n')
 
-    elif 2 <= escolha <= 5:
-        print(f'\nVocê escolheu a opção {escolha} - {menu_principal[escolha - 1]}')
-        print('EM DESENVOLVIMENTO!\n')
+                    else:
+                        print(f'Código {codigo_editar} de estudante não encontrado!')
+
+
+            elif escolha_2 == 4: # Excluir
+                if not lista_estudantes: # Validar se a lista não esta vazia
+                    print('Nenhum estudante cadastrado!')
+                else:
+                    estudante_removido = None
+                    codigo_para_excluir = int(input('Informe o código do estudante que deseja excluir: '))
+                    for dados_estudante in lista_estudantes: #buscar em cada dicionario dentro da lista
+                        if dados_estudante['cod_estudante'] == codigo_para_excluir: # Se o codigo que informei é igual ao codigo dos dicionarios
+                            confirmacao = input(f'Codigo {codigo_para_excluir} encontrado, deseja realmente excluir (s/n) ? ')
+                            if confirmacao == 's':
+                                estudante_removido = dados_estudante # atribuir o dicionario encontrado para a variável
+                                print(f'Estudante removido com sucesso!')
+                                break
+
+                    else:
+                        print(f'Código {codigo_para_excluir} não encontrado!')
+
+                    lista_estudantes.remove(estudante_removido) #deletar na lista o dicionario = estudante_removido
 
     else:
         print('SAINDO DO PROGRAMA!\n')

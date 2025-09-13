@@ -133,6 +133,19 @@ for i in negativo_impar:
     print(i)
 '''
 
+'''
+lista_vazia = []
+print(lista_vazia)
 
+lista_vazia.append(10)
+lista_vazia.append(20)
+lista_vazia.append(30)
+print(lista_vazia)
+'''
 
+'''
+nums = [17, 33, 23, 11, 8, 15, 9]
 
+nums.sort(reverse=True)
+print(nums)
+'''
