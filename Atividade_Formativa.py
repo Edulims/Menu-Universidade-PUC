@@ -60,6 +60,7 @@ while True:
                 else:
                     print('Nenhum estudante cadastrado!')
 
+
             elif escolha_2 == 3: # Editar
                 if not lista_estudantes:
                     print('Nenhum estudante cadastrado!')
@@ -67,7 +68,7 @@ while True:
                     codigo_editar = int(input('Informe o código de estudante que deseja editar: '))
                     estudante_encontrado = None
 
-                    for dados_estudante in lista_estudantes: #buscar em cada dicionario dentro da lista
+                    for dados_estudante in lista_estudantes: # Buscar em cada dicionario dentro da lista
                         if dados_estudante['cod_estudante'] == codigo_editar: # Se o codigo que informei é igual ao codigo dos dicionários
                             estudante_encontrado = dados_estudante # atribuir o dicionario encontrado para a variável
                             break
@@ -88,8 +89,9 @@ while True:
                 else:
                     estudante_removido = None
                     codigo_para_excluir = int(input('Informe o código do estudante que deseja excluir: '))
+
                     for dados_estudante in lista_estudantes: #buscar em cada dicionario dentro da lista
-                        if dados_estudante['cod_estudante'] == codigo_para_excluir: # Se o codigo que informei é igual ao codigo dos dicionarios
+                        if dados_estudante['cod_estudante'] == codigo_para_excluir: # Se o codigo que informei é igual ao codigo dos dicionários
                             confirmacao = input(f'Codigo {codigo_para_excluir} encontrado, deseja realmente excluir (s/n) ? ')
                             if confirmacao == 's':
                                 estudante_removido = dados_estudante # atribuir o dicionario encontrado para a variável
@@ -101,13 +103,10 @@ while True:
 
                     lista_estudantes.remove(estudante_removido) #deletar na lista o dicionario = estudante_removido
 
+
+    elif 2 <= escolha <= 5:
+        print('EM DESENVOLVIMENTO!')
+
     else:
         print('SAINDO DO PROGRAMA!\n')
         break
-
-
-
-
-
-
-
